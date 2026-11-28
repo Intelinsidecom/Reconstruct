@@ -1,0 +1,300 @@
+{
+  "updated_at": 1795707390.0302346,
+  "packages": {
+    "android-ndk-r10e-x86-4.8": {
+      "name": "android-ndk-r10e-x86-4.8",
+      "version": "4.8",
+      "family": "gnu",
+      "description": "Android NDK r10e x86 GCC 4.8 for MCPE 0.13.2",
+      "platform": "windows-x86_64",
+      "package_file": "android-ndk-r10e-x86-4.8-windows-x86_64.zip",
+      "sha256": "2bbbee20bfa0bef679284564e4a8c62b1a2fc2711fae797feaa3cffa3be129a3",
+      "size_bytes": 54538621,
+      "created_at": 1732456789.0,
+      "compiler_path": "toolchains/x86-4.8/prebuilt/windows-x86_64/bin/i686-linux-android-g++.exe",
+      "linker_path": "toolchains/x86-4.8/prebuilt/windows-x86_64/bin/i686-linux-android-ld.exe",
+      "ar_path": "toolchains/x86-4.8/prebuilt/windows-x86_64/bin/i686-linux-android-ar.exe",
+      "strip_path": "toolchains/x86-4.8/prebuilt/windows-x86_64/bin/i686-linux-android-strip.exe",
+      "sysroot_path": "platforms/android-9/arch-x86",
+      "gcc_lib_path": "toolchains/x86-4.8/prebuilt/windows-x86_64/lib/gcc/i686-linux-android/4.8",
+      "gnustl_include_path": "sources/cxx-stl/gnu-libstdc++/4.8/include",
+      "gnustl_lib_path": "sources/cxx-stl/gnu-libstdc++/4.8/libs",
+      "android_platform": "android-9",
+      "abi": "x86",
+      "default_c_flags": "-ffunction-sections -funwind-tables -no-canonical-prefixes -fstack-protector -O2 -g -DNDEBUG -fomit-frame-pointer -fstrict-aliasing -funswitch-loops -finline-limit=300 -Wno-psabi -fPIC -march=i686 -mtune=intel -mfpmath=sse",
+      "default_cxx_flags": "-ffunction-sections -funwind-tables -no-canonical-prefixes -fstack-protector -O2 -g -DNDEBUG -fomit-frame-pointer -fstrict-aliasing -funswitch-loops -finline-limit=300 -Wno-psabi -fPIC -march=i686 -mtune=intel -mfpmath=sse -fno-exceptions -fno-rtti -std=gnu++11",
+      "default_link_flags": "-Wl,--no-undefined -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now",
+      "env_script": "activate.cmd",
+      "tested": true,
+      "test_score": 0.0,
+      "variants": {
+        "linux-x86_64": {
+          "platform": "linux-x86_64",
+          "package_file": "android-ndk-r10e-x86-4.8-linux-x86_64.zip",
+          "sha256": "18e1354e6f23036205e0e66623b12a93de0d0f1d76001ee03da192a725031ac8",
+          "size_bytes": 56604658,
+          "compiler_path": "toolchains/x86-4.8/prebuilt/linux-x86_64/bin/i686-linux-android-g++",
+          "linker_path": "toolchains/x86-4.8/prebuilt/linux-x86_64/bin/i686-linux-android-ld",
+          "ar_path": "toolchains/x86-4.8/prebuilt/linux-x86_64/bin/i686-linux-android-ar",
+          "strip_path": "toolchains/x86-4.8/prebuilt/linux-x86_64/bin/i686-linux-android-strip",
+          "sysroot_path": "platforms/android-9/arch-x86",
+          "gcc_lib_path": "toolchains/x86-4.8/prebuilt/linux-x86_64/lib/gcc/i686-linux-android/4.8",
+          "gnustl_include_path": "sources/cxx-stl/gnu-libstdc++/4.8/include",
+          "gnustl_lib_path": "sources/cxx-stl/gnu-libstdc++/4.8/libs/x86",
+          "env_script": "activate.sh",
+          "compiler_sha256": "d39a1785c9c8417ca2c14838b3094b9b07a14518bfd46b4758a669bae868304f",
+          "runtime_files": {
+            "toolchains/x86-4.8/prebuilt/linux-x86_64/bin/i686-linux-android-g++": "d39a1785c9c8417ca2c14838b3094b9b07a14518bfd46b4758a669bae868304f",
+            "toolchains/x86-4.8/prebuilt/linux-x86_64/libexec/gcc/i686-linux-android/4.8/cc1": "e99ffd830d7db4b7cf60a0adccf4f9129ad35cf4c270ee75418bb2f0014e6738",
+            "toolchains/x86-4.8/prebuilt/linux-x86_64/libexec/gcc/i686-linux-android/4.8/cc1plus": "af72e46fc82559c1568aa03d150a94c190e7f8cd7900bb9e297d5cb86a0e80da",
+            "toolchains/x86-4.8/prebuilt/linux-x86_64/libexec/gcc/i686-linux-android/4.8/collect2": "d53c6ca12b11898084c10d0ba12951e08d59c0e11443af8733a1c2a885e6c12b",
+            "toolchains/x86-4.8/prebuilt/linux-x86_64/i686-linux-android/bin/as": "9bb07a4012881006447b7f70eec4452dcc20001560da6b3ad724bb0f4397060c",
+            "toolchains/x86-4.8/prebuilt/linux-x86_64/bin/i686-linux-android-ld": "d52060f9a17b71a0facb30ecdc43486506d99baa43b9d9ae0d310458a6f78db5"
+          }
+        },
+        "darwin-x86_64": {
+          "platform": "darwin-x86_64",
+          "package_file": "android-ndk-r10e-x86-4.8-darwin-x86_64.zip",
+          "sha256": "ffa795aef9944e1fbe6bba5f1407dd1c992120af43b2f7114c8ece6e2feb8fff",
+          "size_bytes": 54659597,
+          "compiler_path": "toolchains/x86-4.8/prebuilt/darwin-x86_64/bin/i686-linux-android-g++",
+          "linker_path": "toolchains/x86-4.8/prebuilt/darwin-x86_64/bin/i686-linux-android-ld",
+          "ar_path": "toolchains/x86-4.8/prebuilt/darwin-x86_64/bin/i686-linux-android-ar",
+          "strip_path": "toolchains/x86-4.8/prebuilt/darwin-x86_64/bin/i686-linux-android-strip",
+          "sysroot_path": "platforms/android-9/arch-x86",
+          "gcc_lib_path": "toolchains/x86-4.8/prebuilt/darwin-x86_64/lib/gcc/i686-linux-android/4.8",
+          "gnustl_include_path": "sources/cxx-stl/gnu-libstdc++/4.8/include",
+          "gnustl_lib_path": "sources/cxx-stl/gnu-libstdc++/4.8/libs/x86",
+          "env_script": "activate.sh",
+          "compiler_sha256": "b3739024c5e3c88de9079c5f47c04a3092b34ecad17eb4b6781943c4bfadbed2",
+          "runtime_files": {
+            "toolchains/x86-4.8/prebuilt/darwin-x86_64/bin/i686-linux-android-g++": "b3739024c5e3c88de9079c5f47c04a3092b34ecad17eb4b6781943c4bfadbed2",
+            "toolchains/x86-4.8/prebuilt/darwin-x86_64/libexec/gcc/i686-linux-android/4.8/cc1": "5527831827f30e7a30e8eec09906b23526efca5b9f9fa2d7529e68d7c7200bf1",
+            "toolchains/x86-4.8/prebuilt/darwin-x86_64/libexec/gcc/i686-linux-android/4.8/cc1plus": "ad0ce5e5803f6482e4ffcfb604c57f6b5f2e458e3e3fcf356aa4f46ef77d7c5c",
+            "toolchains/x86-4.8/prebuilt/darwin-x86_64/libexec/gcc/i686-linux-android/4.8/collect2": "26199a81a3199363b22e8942dcb18e148d4688819d1feb142c32e1e85e83d2eb",
+            "toolchains/x86-4.8/prebuilt/darwin-x86_64/i686-linux-android/bin/as": "3068b1fb4def67924e95e25510cfe9403c410f80bc775f8a8f95dfa1246b275a",
+            "toolchains/x86-4.8/prebuilt/darwin-x86_64/bin/i686-linux-android-ld": "27a9b96af820cddf4d457f55d473141489c0485be6d7ba95bd4d70a62ee14e5b"
+          }
+        },
+        "windows-x86_64": {
+          "platform": "windows-x86_64",
+          "package_file": "android-ndk-r10e-x86-4.8-windows-x86_64.zip",
+          "sha256": "2bbbee20bfa0bef679284564e4a8c62b1a2fc2711fae797feaa3cffa3be129a3",
+          "size_bytes": 54538621,
+          "compiler_path": "toolchains/x86-4.8/prebuilt/windows-x86_64/bin/i686-linux-android-g++.exe",
+          "linker_path": "toolchains/x86-4.8/prebuilt/windows-x86_64/bin/i686-linux-android-ld.exe",
+          "ar_path": "toolchains/x86-4.8/prebuilt/windows-x86_64/bin/i686-linux-android-ar.exe",
+          "strip_path": "toolchains/x86-4.8/prebuilt/windows-x86_64/bin/i686-linux-android-strip.exe",
+          "sysroot_path": "platforms/android-9/arch-x86",
+          "gcc_lib_path": "toolchains/x86-4.8/prebuilt/windows-x86_64/lib/gcc/i686-linux-android/4.8",
+          "gnustl_include_path": "sources/cxx-stl/gnu-libstdc++/4.8/include",
+          "gnustl_lib_path": "sources/cxx-stl/gnu-libstdc++/4.8/libs",
+          "env_script": "activate.cmd",
+          "compiler_sha256": "7772faf3cf3396d7c6578eaf500f1777890ddeea36cbecd058a78bb5bb231e77",
+          "runtime_files": {
+            "toolchains/x86-4.8/prebuilt/windows-x86_64/bin/i686-linux-android-g++.exe": "7772faf3cf3396d7c6578eaf500f1777890ddeea36cbecd058a78bb5bb231e77",
+            "toolchains/x86-4.8/prebuilt/windows-x86_64/libexec/gcc/i686-linux-android/4.8/cc1.exe": "0d1a8382ed4ae373cdab5782bd6472a65567f26f9815869d7e6f575a27dab086",
+            "toolchains/x86-4.8/prebuilt/windows-x86_64/libexec/gcc/i686-linux-android/4.8/cc1plus.exe": "ebac7758cef3f0228acf254622b173db3fc2a52b9ecd41761af5acea4b72039c",
+            "toolchains/x86-4.8/prebuilt/windows-x86_64/libexec/gcc/i686-linux-android/4.8/collect2.exe": "700a7cb4f265cae34ae27127ff8e71e4a2bc7bd006521d870db0bd24a0a60b28",
+            "toolchains/x86-4.8/prebuilt/windows-x86_64/i686-linux-android/bin/as.exe": "b181f18bbffb9cf490307d14e1682fb27d40bdb465243a8c3e453a0a4f49243e",
+            "toolchains/x86-4.8/prebuilt/windows-x86_64/bin/i686-linux-android-ld.exe": "b355a73c4f8bfb741d32cbdedf26b20d57e4c16c41a57cbd6b85ecee4f15a1be"
+          }
+        }
+      },
+      "compiler_profiles": [
+        {
+          "id": "gcc48-release",
+          "compiler_version": "4.8",
+          "flags": {
+            "c": [
+              "-ffunction-sections",
+              "-funwind-tables",
+              "-no-canonical-prefixes",
+              "-fstack-protector",
+              "-O2",
+              "-g",
+              "-DNDEBUG",
+              "-fomit-frame-pointer",
+              "-fstrict-aliasing",
+              "-funswitch-loops",
+              "-finline-limit=300",
+              "-Wno-psabi",
+              "-fPIC",
+              "-march=i686",
+              "-mtune=intel",
+              "-mfpmath=sse"
+            ],
+            "cxx": [
+              "-ffunction-sections",
+              "-funwind-tables",
+              "-no-canonical-prefixes",
+              "-fstack-protector",
+              "-O2",
+              "-g",
+              "-DNDEBUG",
+              "-fomit-frame-pointer",
+              "-fstrict-aliasing",
+              "-funswitch-loops",
+              "-finline-limit=300",
+              "-Wno-psabi",
+              "-fPIC",
+              "-march=i686",
+              "-mtune=intel",
+              "-mfpmath=sse",
+              "-fno-exceptions",
+              "-fno-rtti"
+            ]
+          },
+          "language_overlays": {
+            "gnu++11": [
+              "-std=gnu++11"
+            ]
+          },
+          "compiler_provenance": {
+            "kind": "elf_comment_and_stl_match",
+            "confidence": "authoritative"
+          },
+          "flag_provenance": {
+            "kind": "ndk_r10e_release_setup_mk",
+            "source": "out/android_toolchain_findings.json",
+            "confidence": "authoritative"
+          }
+        }
+      ],
+      "compiler_sha256": "7772faf3cf3396d7c6578eaf500f1777890ddeea36cbecd058a78bb5bb231e77",
+      "downloadable": true,
+      "server_only": false,
+      "runtime_files": {
+        "toolchains/x86-4.8/prebuilt/windows-x86_64/bin/i686-linux-android-g++.exe": "7772faf3cf3396d7c6578eaf500f1777890ddeea36cbecd058a78bb5bb231e77",
+        "toolchains/x86-4.8/prebuilt/windows-x86_64/libexec/gcc/i686-linux-android/4.8/cc1.exe": "0d1a8382ed4ae373cdab5782bd6472a65567f26f9815869d7e6f575a27dab086",
+        "toolchains/x86-4.8/prebuilt/windows-x86_64/libexec/gcc/i686-linux-android/4.8/cc1plus.exe": "ebac7758cef3f0228acf254622b173db3fc2a52b9ecd41761af5acea4b72039c",
+        "toolchains/x86-4.8/prebuilt/windows-x86_64/libexec/gcc/i686-linux-android/4.8/collect2.exe": "700a7cb4f265cae34ae27127ff8e71e4a2bc7bd006521d870db0bd24a0a60b28",
+        "toolchains/x86-4.8/prebuilt/windows-x86_64/i686-linux-android/bin/as.exe": "b181f18bbffb9cf490307d14e1682fb27d40bdb465243a8c3e453a0a4f49243e",
+        "toolchains/x86-4.8/prebuilt/windows-x86_64/bin/i686-linux-android-ld.exe": "b355a73c4f8bfb741d32cbdedf26b20d57e4c16c41a57cbd6b85ecee4f15a1be"
+      }
+    },
+    "android-ndk-r14b-x86-4.9": {
+      "name": "android-ndk-r14b-x86-4.9",
+      "version": "4.9",
+      "family": "gnu",
+      "description": "Android NDK r14b x86 GCC 4.9 scoped verification candidate",
+      "platform": "windows-x86_64",
+      "package_file": "android-ndk-r14b-x86-4.9-windows-x86_64.zip",
+      "sha256": "a9fa715f9741693ecf956f6cb43f4b3cd3fa9f69900aac182256a64a68e59b56",
+      "size_bytes": 54308103,
+      "created_at": 1795707311.9575837,
+      "compiler_path": "toolchains/x86-4.9/prebuilt/windows-x86_64/bin/i686-linux-android-g++.exe",
+      "linker_path": "toolchains/x86-4.9/prebuilt/windows-x86_64/bin/i686-linux-android-ld.exe",
+      "ar_path": "toolchains/x86-4.9/prebuilt/windows-x86_64/bin/i686-linux-android-ar.exe",
+      "strip_path": "toolchains/x86-4.9/prebuilt/windows-x86_64/bin/i686-linux-android-strip.exe",
+      "sysroot_path": "platforms/android-9/arch-x86",
+      "gcc_lib_path": "toolchains/x86-4.9/prebuilt/windows-x86_64/lib/gcc/i686-linux-android/4.9.x",
+      "gnustl_include_path": "sources/cxx-stl/gnu-libstdc++/4.9/include",
+      "gnustl_lib_path": "sources/cxx-stl/gnu-libstdc++/4.9/libs/x86",
+      "android_platform": "android-9",
+      "abi": "x86",
+      "default_c_flags": "-ffunction-sections -funwind-tables -no-canonical-prefixes -g -fstack-protector-strong -O2 -DNDEBUG",
+      "default_cxx_flags": "-ffunction-sections -funwind-tables -no-canonical-prefixes -g -fstack-protector-strong -O2 -DNDEBUG -fno-exceptions -fno-rtti -std=gnu++11",
+      "default_link_flags": "-Wl,--no-undefined -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now",
+      "env_script": "activate.cmd",
+      "tested": true,
+      "compiler_profiles": [
+        {
+          "id": "gcc49-release",
+          "compiler_version": "4.9",
+          "flags": {
+            "c": [
+              "-ffunction-sections",
+              "-funwind-tables",
+              "-no-canonical-prefixes",
+              "-g",
+              "-fstack-protector-strong",
+              "-O2",
+              "-DNDEBUG"
+            ],
+            "cxx": [
+              "-ffunction-sections",
+              "-funwind-tables",
+              "-no-canonical-prefixes",
+              "-g",
+              "-fstack-protector-strong",
+              "-O2",
+              "-DNDEBUG",
+              "-fno-exceptions",
+              "-fno-rtti"
+            ]
+          },
+          "language_overlays": {
+            "gnu++11": [
+              "-std=gnu++11"
+            ]
+          },
+          "compiler_provenance": {
+            "kind": "ndk_r14b_gcc49",
+            "confidence": "candidate"
+          },
+          "flag_provenance": {
+            "kind": "empirical_scoped_candidate",
+            "source": "locally verified GCC 4.9 candidate profile for mcpe0132_ax86/001fd4cb",
+            "confidence": "empirical"
+          }
+        }
+      ],
+      "compiler_sha256": "8b7869e429abfae3ec55023fa79c21e5c3d4f6b7f215ed8988bafa639ccf5c15",
+      "downloadable": false,
+      "server_only": true,
+      "runtime_files": {
+        "toolchains/x86-4.9/prebuilt/windows-x86_64/bin/i686-linux-android-g++.exe": "8b7869e429abfae3ec55023fa79c21e5c3d4f6b7f215ed8988bafa639ccf5c15",
+        "toolchains/x86-4.9/prebuilt/windows-x86_64/libexec/gcc/i686-linux-android/4.9.x/cc1.exe": "e9cabf7317f8c3d46820b1f47262f8921a85c8804b7996178f1f37e127d60c83",
+        "toolchains/x86-4.9/prebuilt/windows-x86_64/libexec/gcc/i686-linux-android/4.9.x/cc1plus.exe": "b8ec2d2c4e3fd319b48cedf4ea3996c96f92a8bad2516ade0a2b890f371f9509",
+        "toolchains/x86-4.9/prebuilt/windows-x86_64/libexec/gcc/i686-linux-android/4.9.x/collect2.exe": "96f2fcc8329087f61a887585dbbf5fd82b16c338abc4259c7ce19afd8a13ea2a",
+        "toolchains/x86-4.9/prebuilt/windows-x86_64/i686-linux-android/bin/as.exe": "06959bb3570cb17d4fb568a849279642a147b9f19101002acea9f5cb4e120eb3",
+        "toolchains/x86-4.9/prebuilt/windows-x86_64/bin/i686-linux-android-ld.exe": "0c5a9a383ccf7a5a1668344cd76f2a64f8b51ad82305a0740c4cb4b7e7567d72"
+      }
+    }
+  },
+  "schema_version": 3,
+  "compiler_candidates": [
+    {
+      "id": "r10e-gcc48-release",
+      "package": "android-ndk-r10e-x86-4.8",
+      "profile": "gcc48-release",
+      "priority": 100,
+      "enabled": true,
+      "baseline": true,
+      "scopes": [
+        {
+          "client": "mcpe012_ax86",
+          "addresses": [
+            "*"
+          ],
+          "reason": "mandatory project baseline"
+        },
+        {
+          "client": "mcpe0132_ax86",
+          "addresses": [
+            "*"
+          ],
+          "reason": "mandatory project baseline"
+        }
+      ]
+    },
+    {
+      "id": "r14b-gcc49-release",
+      "package": "android-ndk-r14b-x86-4.9",
+      "profile": "gcc49-release",
+      "priority": 90,
+      "enabled": true,
+      "baseline": false,
+      "scopes": [
+        {
+          "client": "mcpe0132_ax86",
+          "addresses": [
+            "001fd4cb"
+          ],
+          "reason": "LevelDB pthread-error helper; r14b GCC 4.9 reproduces the target instruction sequence exactly"
+        }
+      ]
+    }
+  ]
+}

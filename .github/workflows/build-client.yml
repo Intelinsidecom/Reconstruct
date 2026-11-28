@@ -1,0 +1,152 @@
+name: Build RCR clients
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["client-*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: windows-x64
+            os: windows-latest
+            expected_arch: x86_64
+            artifact: rcr-client-windows-x64.zip
+            checksum: rcr-client-windows-x64.sha256
+            metadata: rcr-client-windows-x64.json
+          - id: linux-x64
+            os: ubuntu-24.04
+            expected_arch: x86_64
+            artifact: rcr-client-linux-x64.zip
+            checksum: rcr-client-linux-x64.sha256
+            metadata: rcr-client-linux-x64.json
+          - id: macos-x64
+            os: macos-15-intel
+            expected_arch: x86_64
+            artifact: rcr-client-macos-x64.zip
+            checksum: rcr-client-macos-x64.sha256
+            metadata: rcr-client-macos-x64.json
+          - id: macos-arm64
+            os: macos-15
+            expected_arch: arm64
+            artifact: rcr-client-macos-arm64.zip
+            checksum: rcr-client-macos-arm64.sha256
+            metadata: rcr-client-macos-arm64.json
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install build dependencies
+        run: python -m pip install -e ".[build,providers]"
+      - name: Verify runner architecture
+        run: >-
+          python -c "import platform,sys;
+          actual=platform.machine().lower();
+          actual={'amd64':'x86_64','x64':'x86_64','aarch64':'arm64'}.get(actual,actual);
+          expected='${{ matrix.expected_arch }}';
+          print(f'runner architecture: {actual} (expected {expected})');
+          sys.exit(0 if actual == expected else 1)"
+      - name: Build native client
+        run: python scripts/build_client.py
+      - name: Check artifact and checksum metadata
+        shell: bash
+        run: |
+          test -f "dist/downloads/${{ matrix.artifact }}"
+          test -f "dist/downloads/${{ matrix.checksum }}"
+          test -f "dist/downloads/${{ matrix.metadata }}"
+          cd dist/downloads
+          sha256sum --check "${{ matrix.checksum }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: client-${{ matrix.id }}
+          path: |
+            dist/downloads/${{ matrix.artifact }}
+            dist/downloads/${{ matrix.checksum }}
+            dist/downloads/${{ matrix.metadata }}
+          if-no-files-found: error
+
+  release-catalog:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: client-*
+          merge-multiple: true
+          path: dist/downloads
+      - name: Build verified source installer bundle
+        run: python scripts/build_source_installer.py --output-dir dist/downloads
+      - name: Verify and collect native client releases
+        run: >-
+          python scripts/collect_client_releases.py
+          --directory dist/downloads
+          --catalog rcr/web/projects.json
+          --output dist/downloads/client-release-catalog.json
+      - name: Stage portal catalog
+        run: cp rcr/web/projects.json dist/downloads/projects.json
+      - name: Build verified portal deployment bundle
+        run: >-
+          python scripts/deploy_portal_release.py
+          --source dist/downloads
+          --destination dist/portal-release
+          --catalog dist/portal-release/projects.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: client-release-catalog
+          path: |
+            dist/downloads/client-release-catalog.json
+            dist/downloads/projects.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portal-release
+          path: dist/portal-release
+          if-no-files-found: error
+
+  publish-release:
+    needs: release-catalog
+    if: startsWith(github.ref, 'refs/tags/client-')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: client-*
+          merge-multiple: true
+          path: dist/downloads
+      - uses: actions/download-artifact@v4
+        with:
+          name: client-release-catalog
+          path: dist/catalog
+      - uses: actions/download-artifact@v4
+        with:
+          name: portal-release
+          path: dist/portal-release
+      - name: Publish GitHub release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          assets=(
+            dist/downloads/rcr-client-*.zip
+            dist/downloads/rcr-client-*.sha256
+            dist/downloads/rcr-client-*.json
+            dist/catalog/client-release-catalog.json
+            dist/catalog/projects.json
+          )
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${assets[@]}" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "${assets[@]}" \
+              --title "$GITHUB_REF_NAME" --generate-notes
+          fi

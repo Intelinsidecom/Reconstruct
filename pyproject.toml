@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rcr"
+version = "0.1.0"
+description = "Roblox Client Reconstructor: recover a shipped client binary and align it against reference source"
+requires-python = ">=3.11"
+dependencies = [
+    "pefile>=2024.8.26",
+    "capstone>=5.0.7",
+    "requests>=2.31",
+    "urllib3>=2.0",
+]
+
+[project.optional-dependencies]
+server = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "pydantic>=2.0",
+    "cryptography>=42.0",
+]
+# Provider APIs are called through the standard library HTTP client.  The
+# extra is kept for compatibility with existing commands and installers, but
+# it deliberately has no compiled dependencies so Termux never tries to build
+# jiter, maturin, or pydantic-core from source.
+providers = []
+build = ["pyinstaller>=6.0"]
+
+[project.scripts]
+rcr = "rcr.cli:main"
+rcr-client = "rcr.client.main:main"
+
+[tool.setuptools.packages.find]
+include = ["rcr*"]
+
+[tool.setuptools.package-data]
+"rcr.web" = ["projects.json", "static/*.css", "static/*.js", "static/*.svg", "static/*.txt"]

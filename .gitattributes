@@ -1,2 +1,16 @@
-# Auto detect text files and perform LF normalization
+# Keep text files consistent across Windows and POSIX CI runners.
 * text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.py text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.java text eol=lf
+
+# Project databases and packaged binaries must not be line-ending converted.
+*.db binary
+*.pdb binary
+*.zip binary

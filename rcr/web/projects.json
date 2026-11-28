@@ -1,0 +1,80 @@
+{
+  "site": {
+    "name": "RCR Reconstruction Project",
+    "tagline": "Recovering shipped game code, one server-verified function at a time.",
+    "description": "An open reconstruction effort for Minecraft: Pocket Edition Android x86 clients, with reproducible compiler matching and public contribution workflows.",
+    "matching_server_url": "https://rcrserver.freblx.com:443",
+    "download_base_url": "https://rcr.freblx.com",
+    "repository_url": "",
+    "issues_url": "",
+    "community_url": ""
+  },
+  "projects": [
+    {
+      "id": "mcpe012_ax86",
+      "title": "Minecraft: Pocket Edition 0.12.1",
+      "subtitle": "Android x86 main library",
+      "platform": "Android",
+      "architecture": "x86",
+      "manifest_path": "out/mcpe012_ax86/match/manifest.json",
+      "matching_db_path": "out/mcpe012_ax86/match/matching.db",
+      "analysis_db_path": "work/mcpe012_ax86/rcr.db",
+      "toolchain": "android-ndk-r10e-x86-4.8",
+      "downloads": []
+    },
+    {
+      "id": "mcpe0132_ax86",
+      "title": "Minecraft: Pocket Edition 0.13.2",
+      "subtitle": "Android x86 main library",
+      "platform": "Android",
+      "architecture": "x86",
+      "manifest_path": "out/mcpe0132_ax86/match/manifest.json",
+      "matching_db_path": "out/mcpe0132_ax86/match/matching.db",
+      "analysis_db_path": "work/mcpe0132_ax86/rcr.db",
+      "toolchain": "android-ndk-r10e-x86-4.8",
+      "downloads": []
+    }
+  ],
+  "downloads": [
+    {
+      "file": "rcr-source.tar.gz",
+      "os": "POSIX",
+      "arch": "source",
+      "sha256": "e165c7a18cb2b46d9fe336387663e1230875c42ab2cbbb32cffc59f599d6bd42",
+      "size_bytes": 425665,
+      "recommended": false
+    },
+    {
+      "file": "rcr-client-windows-x64.zip",
+      "os": "Windows",
+      "arch": "x86_64",
+      "sha256": "c77d856325578e5c8f1af9d32cb075023232a11fab97b76daf3e5db591b1e634",
+      "size_bytes": 33727523,
+      "recommended": false
+    },
+    {
+      "file": "rcr-client-linux-x64.zip",
+      "os": "Linux",
+      "arch": "x86_64",
+      "sha256": "",
+      "size_bytes": 0,
+      "recommended": false
+    },
+    {
+      "file": "rcr-client-macos-x64.zip",
+      "os": "macOS",
+      "arch": "x86_64",
+      "sha256": "",
+      "size_bytes": 0,
+      "recommended": false
+    },
+    {
+      "file": "rcr-client-macos-arm64.zip",
+      "os": "macOS",
+      "arch": "arm64",
+      "sha256": "",
+      "size_bytes": 0,
+      "recommended": false
+    }
+  ]
+}
